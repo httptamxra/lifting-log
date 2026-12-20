@@ -12,6 +12,10 @@ CREATE TABLE public.workouts (
 ALTER TABLE public.workouts
 ENABLE ROW LEVEL SECURITY;
 
+GRANT SELECT, INSERT, UPDATE, DELETE
+ON TABLE public.workouts
+TO authenticated;
+
 CREATE POLICY "Users can view own workouts"
 ON public.workouts
 FOR SELECT

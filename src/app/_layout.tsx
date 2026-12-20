@@ -12,15 +12,20 @@ function RootNavigator() {
           flex: 1,
           justifyContent: 'center',
           alignItems: 'center',
+          backgroundColor: '#F5F0E8',
         }}
       >
-        <ActivityIndicator size="large" />
+        <ActivityIndicator
+          size="large"
+          color="#40362D"
+        />
       </View>
     );
   }
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
+
       <Stack.Protected guard={!session}>
         <Stack.Screen name="(auth)/login" />
         <Stack.Screen name="(auth)/register" />
@@ -29,6 +34,7 @@ function RootNavigator() {
       <Stack.Protected guard={!!session}>
         <Stack.Screen name="(tabs)" />
       </Stack.Protected>
+
     </Stack>
   );
 }
